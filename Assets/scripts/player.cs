@@ -33,6 +33,10 @@ public class player : MonoBehaviour
     public float airDragToTurnWeight;
     float jumpTimer;
 
+    [Header("breaking")]
+    public float breakToLinearWheight;
+    [HideInInspector]public int breaksInRow;
+
     void Update()
     {
         float isMoving = Input.GetAxisRaw("Vertical");
@@ -41,10 +45,16 @@ public class player : MonoBehaviour
         move(Mathf.Abs(isMoving));
         jump(out float isGrounded);
 
+        if(controller.velocity.magnitude < 0.1f)
+        {
+            breaksInRow = 0;
+        }
+
         float turnToLinear = turnToLinearWeight * turnSpeed;
         float airDragToLinear = (1.0f - isGrounded) * airDragToLinearWeight;
         float airDragToTurn = (1.0f - isGrounded) * airDragToTurnWeight;
-        movementSpeed = Mathf.MoveTowards(movementSpeed, isMoving * (topSpeed + turnToLinear + airDragToLinear), Mathf.Lerp(speedDeacceleration, speedAcceleration, Mathf.Abs(isMoving)) * Time.deltaTime);
+        float breakToLinear = breaksInRow * breakToLinearWheight;
+        movementSpeed = Mathf.MoveTowards(movementSpeed, isMoving * (topSpeed + turnToLinear + airDragToLinear + breakToLinear), Mathf.Lerp(speedDeacceleration, speedAcceleration, Mathf.Abs(isMoving)) * Time.deltaTime);
         turnSpeed = Mathf.MoveTowards(turnSpeed, isRotating * (turnTopSpeed + airDragToTurn), Mathf.Lerp(turnDeacceleration, turnAcceleration, isMoving) * Time.deltaTime);
         transform.eulerAngles = new Vector3(0.0f, yawAngle + 45, 0.0f);
 

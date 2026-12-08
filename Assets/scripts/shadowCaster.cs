@@ -9,7 +9,6 @@ public class shadowCaster : MonoBehaviour
     public float shadowSizeMin;
     public float shadowSizeMax;
     public float maxShadowDistnace;
-
     Collider col;
 
     void Awake()

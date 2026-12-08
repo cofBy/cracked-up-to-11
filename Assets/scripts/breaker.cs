@@ -16,7 +16,7 @@ public class breaker : MonoBehaviour
         foreach(Collider hit in hits)
         {
             if(!hit.gameObject.CompareTag("breakable") || hit.gameObject == gameObject) continue;
-            hit.gameObject.GetComponent<breakable>().hit(speedSource != null ? speedSource.velocity.magnitude : 1.0f);
+            hit.gameObject.GetComponent<breakable>().hit(speedSource != null ? speedSource.velocity.magnitude : 1.0f, gameObject);
         }
     }
 
