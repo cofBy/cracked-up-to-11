@@ -2105,6 +2105,8 @@ MonoBehaviour:
   playerMask:
     serializedVersion: 2
     m_Bits: 128
+  speedDecrease: 0
+  checkDistance: 1
 --- !u!114 &412346312
 MonoBehaviour:
   m_ObjectHideFlags: 0

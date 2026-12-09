@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Diagnostics.Contracts;
 using UnityEngine;
 
@@ -21,7 +22,8 @@ public class player : MonoBehaviour
     public float gravityScale;
     float gravitySpeed;
     public float gravityMax;
-
+    
+    float isMoving;
     Vector2 moveDir;
 
     [Header("jumping")]
@@ -36,13 +38,12 @@ public class player : MonoBehaviour
     [Header("breaking")]
     public float breakToLinearWheight;
     [HideInInspector]public int breaksInRow;
-
     void Update()
     {
-        float isMoving = Input.GetAxisRaw("Vertical");
         float isRotating = Mathf.Abs(Input.GetAxisRaw("Horizontal"));
+        if (Input.GetAxisRaw("Vertical") == 1) isMoving = 1;
 
-        move(Mathf.Abs(isMoving));
+        move();
         jump(out float isGrounded);
 
         if(controller.velocity.magnitude < 0.1f)
@@ -54,7 +55,7 @@ public class player : MonoBehaviour
         float airDragToLinear = (1.0f - isGrounded) * airDragToLinearWeight;
         float airDragToTurn = (1.0f - isGrounded) * airDragToTurnWeight;
         float breakToLinear = breaksInRow * breakToLinearWheight;
-        movementSpeed = Mathf.MoveTowards(movementSpeed, isMoving * (topSpeed + turnToLinear + airDragToLinear + breakToLinear), Mathf.Lerp(speedDeacceleration, speedAcceleration, Mathf.Abs(isMoving)) * Time.deltaTime);
+        movementSpeed = Mathf.MoveTowards(movementSpeed, isMoving * (topSpeed + turnToLinear + airDragToLinear + breakToLinear), Mathf.Lerp(speedDeacceleration, speedAcceleration, isMoving) * Time.deltaTime);
         turnSpeed = Mathf.MoveTowards(turnSpeed, isRotating * (turnTopSpeed + airDragToTurn), Mathf.Lerp(turnDeacceleration, turnAcceleration, isMoving) * Time.deltaTime);
         transform.eulerAngles = new Vector3(0.0f, yawAngle + 45, 0.0f);
 
@@ -83,10 +84,10 @@ public class player : MonoBehaviour
 
         if (isGrounded && !Input.GetButton("jump")) gravitySpeed = 0;
     }
-    void move(float isMoving)
+    void move()
     {
         float camYaw = Mathf.Deg2Rad * (cam.transform.eulerAngles.y - yawAngle);
-        if (isMoving > 0) moveDir = new Vector2(Input.GetAxisRaw("Horizontal"), Mathf.Abs(Input.GetAxisRaw("Vertical")));
+        moveDir = new Vector2(Input.GetAxisRaw("Horizontal"), isMoving);
 
         Vector3 xzMovement = (moveDir.y * -new Vector3(Mathf.Cos(camYaw), 0.0f, Mathf.Sin(camYaw))).normalized;
         if (!Input.GetButton("jump") || jumpTimer <= 0) gravitySpeed = Mathf.Max(gravitySpeed - gravityScale * Time.deltaTime, gravityMax);
