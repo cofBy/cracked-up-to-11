@@ -36,6 +36,8 @@ public class gameLogic : MonoBehaviour
 
         player.controller.enabled = !(won || lost);
         player.enabled = !(won || lost);
+
+        if (Input.GetKeyDown(KeyCode.R)) rsetart();
     }
 
     public void rsetart()

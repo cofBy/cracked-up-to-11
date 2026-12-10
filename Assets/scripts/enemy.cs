@@ -16,6 +16,8 @@ public class enemy : MonoBehaviour
     [Header("damage")]
     public float speedDecrease;
     public float checkDistance;
+    public float stunTime;
+    float stunTimer;
 
     [Header("polish")]
     public Animator anim;
@@ -32,16 +34,20 @@ public class enemy : MonoBehaviour
 
         anim.SetBool("angry", angry);
 
-        if (angry)
+        stunTimer -= Time.deltaTime;
+
+        if (angry && stunTimer < 0)
         {
             Vector3 dir = (target.transform.position - transform.position).normalized;
             dir.y = 0;
 
             controller.Move(dir * speed * Time.deltaTime);
             transform.forward = dir;
+
             if (hit.collider.gameObject == target.gameObject && hit.distance < checkDistance)
             {
                 target.hit(speedDecrease);
+                stunTimer = stunTime;
             }
             
         }

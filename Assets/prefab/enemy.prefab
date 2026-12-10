@@ -81,6 +81,7 @@ MonoBehaviour:
     m_Bits: 128
   speedDecrease: 3
   checkDistance: 1
+  stunTime: 0.5
   anim: {fileID: 3731512359274706316}
 --- !u!114 &2399931585463021879
 MonoBehaviour:
