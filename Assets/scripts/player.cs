@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Diagnostics.Contracts;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class player : MonoBehaviour
 {
@@ -11,19 +10,20 @@ public class player : MonoBehaviour
     public float speedAcceleration;
     public float speedDeacceleration;
     public float topSpeed;
-    float movementSpeed;
+    public float movementSpeed;
     public float turnTopSpeed;
     public float turnAcceleration;
     public float turnDeacceleration;
     public float turnToLinearWeight;
     float turnSpeed;
-    float yawAngle;
 
     public float gravityScale;
     float gravitySpeed;
     public float gravityMax;
+
+    float damageToLinear;
     
-    float isMoving;
+    [HideInInspector]public float isMoving;
     Vector2 moveDir;
 
     [Header("jumping")]
@@ -34,15 +34,38 @@ public class player : MonoBehaviour
     public float airDragToLinearWeight;
     public float airDragToTurnWeight;
     float jumpTimer;
+    public float jumpInputTime;
+    float jumpInputTimer;
 
     [Header("breaking")]
+    public gameLogic gameLogic;
     public float breakToLinearWheight;
     [HideInInspector]public int breaksInRow;
+
+    [Header("damage")]
+    public Slider speedometer;
+    public float timeToDamage;
+    float damageTimer;
+
+
+    [Header("polish")]
+    public Animator anim;
+
+    void Start()
+    {
+        float turnToLinear = turnToLinearWeight * turnTopSpeed;
+        float airDragToLinear = airDragToLinearWeight;
+        float breakToLinear = (gameLogic.breakables.Length - 1) * breakToLinearWheight;
+        speedometer.maxValue = topSpeed + turnToLinear + airDragToLinear + breakToLinear;
+    }
     void Update()
     {
         float isRotating = Mathf.Abs(Input.GetAxisRaw("Horizontal"));
         if (Input.GetAxisRaw("Vertical") == 1) isMoving = 1;
 
+        damageTimer -= Time.deltaTime;
+
+        anim.SetInteger("vel", (int)isMoving);
         move();
         jump(out float isGrounded);
 
@@ -51,26 +74,41 @@ public class player : MonoBehaviour
             breaksInRow = 0;
         }
 
+        speedometer.value = movementSpeed;
+
         float turnToLinear = turnToLinearWeight * turnSpeed;
         float airDragToLinear = (1.0f - isGrounded) * airDragToLinearWeight;
         float airDragToTurn = (1.0f - isGrounded) * airDragToTurnWeight;
         float breakToLinear = breaksInRow * breakToLinearWheight;
-        movementSpeed = Mathf.MoveTowards(movementSpeed, isMoving * (topSpeed + turnToLinear + airDragToLinear + breakToLinear), Mathf.Lerp(speedDeacceleration, speedAcceleration, isMoving) * Time.deltaTime);
+        movementSpeed = Mathf.MoveTowards(movementSpeed, isMoving * (topSpeed + turnToLinear + airDragToLinear + breakToLinear - damageToLinear), Mathf.Lerp(speedDeacceleration, speedAcceleration, isMoving) * Time.deltaTime);
+        movementSpeed = Mathf.Max(movementSpeed, 0);
         turnSpeed = Mathf.MoveTowards(turnSpeed, isRotating * (turnTopSpeed + airDragToTurn), Mathf.Lerp(turnDeacceleration, turnAcceleration, isMoving) * Time.deltaTime);
-        transform.eulerAngles = new Vector3(0.0f, yawAngle + 45, 0.0f);
 
-        yawAngle += moveDir.x * turnSpeed * Time.deltaTime;
+        transform.eulerAngles += Vector3.up * moveDir.x * turnSpeed * Time.deltaTime;
     }
     
+    public void hit(float damageAmount)
+    {
+        if (damageTimer < 0)
+        {
+            damageTimer = timeToDamage;
+            damageToLinear += damageAmount;
+        }
+    }
+
     void jump(out float grounded)
     {
         bool isGrounded = Physics.Raycast(transform.position, Vector3.down, checkLength, groundMask);
         grounded = isGrounded ? 1.0f : 0.0f;
 
-        if (Input.GetButtonDown("jump") && isGrounded)
+        if (Input.GetButtonDown("jump")) jumpInputTimer = jumpInputTime;
+        jumpInputTimer -= Time.deltaTime;
+
+        if (jumpInputTimer > 0 && isGrounded)
         {
             jumpTimer = maxJumpTime;
             gravitySpeed = 0;
+            jumpInputTimer = 0;
         }
         if (Input.GetButton("jump") && jumpTimer > 0)
         {
@@ -86,7 +124,7 @@ public class player : MonoBehaviour
     }
     void move()
     {
-        float camYaw = Mathf.Deg2Rad * (cam.transform.eulerAngles.y - yawAngle);
+        float camYaw = Mathf.Deg2Rad * (cam.transform.eulerAngles.y - transform.eulerAngles.y);
         moveDir = new Vector2(Input.GetAxisRaw("Horizontal"), isMoving);
 
         Vector3 xzMovement = (moveDir.y * -new Vector3(Mathf.Cos(camYaw), 0.0f, Mathf.Sin(camYaw))).normalized;

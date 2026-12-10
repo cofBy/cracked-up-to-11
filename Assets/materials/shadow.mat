@@ -53,6 +53,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _cell_density: 10
     - _size: 0
     m_Colors: []
   m_BuildTextureStacks: []

@@ -25,6 +25,7 @@ public class shadowCaster : MonoBehaviour
             shadow.position = hit.point + hit.normal * 0.05f;
             Vector3 size = Vector3.one * Mathf.Lerp(shadowSizeMax, shadowSizeMin, Mathf.InverseLerp(col.bounds.size.y * 0.5f, maxShadowDistnace, hit.distance));
             shadow.localScale = new Vector3(size.x / transform.localScale.x, size.y / transform.localScale.y, size.z / transform.localScale.z);
+            shadow.forward = -hit.normal;
         }
     }
 }

@@ -8,7 +8,7 @@ public class enemy : MonoBehaviour
     bool angry;
 
     [Header("line of sight")]
-    public Transform target;
+    public player target;
     public float maxCheckDistance;
     public LayerMask playerMask;
     bool hasLineOfSight;
@@ -17,23 +17,31 @@ public class enemy : MonoBehaviour
     public float speedDecrease;
     public float checkDistance;
 
+    [Header("polish")]
+    public Animator anim;
+
     void Update()
     {
         RaycastHit hit = new RaycastHit();
-        Physics.Raycast(transform.position, target.position - transform.position, out hit);
-        hasLineOfSight = hit.collider != null && hit.collider.transform == target && hit.distance < maxCheckDistance;
+        Physics.Raycast(transform.position, target.transform.position - transform.position, out hit);
+        hasLineOfSight = hit.collider != null && hit.collider.gameObject == target.gameObject && hit.distance < maxCheckDistance;
         if (hasLineOfSight)
         {
             angry = true;
         }
 
+        anim.SetBool("angry", angry);
+
         if (angry)
         {
-            Vector3 dir = (target.position - transform.position).normalized;
-            controller.Move(new Vector3(dir.x, 0.0f, dir.z) * speed * Time.deltaTime);
-            if (hit.collider.transform == target && hit.distance < checkDistance)
+            Vector3 dir = (target.transform.position - transform.position).normalized;
+            dir.y = 0;
+
+            controller.Move(dir * speed * Time.deltaTime);
+            transform.forward = dir;
+            if (hit.collider.gameObject == target.gameObject && hit.distance < checkDistance)
             {
-                Debug.Log("hit this fella");
+                target.hit(speedDecrease);
             }
             
         }
