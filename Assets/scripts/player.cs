@@ -65,6 +65,8 @@ public class player : MonoBehaviour
 
         damageTimer -= Time.deltaTime;
 
+        if (isMoving == 1.0) anim.speed = movementSpeed / 5.0f;
+
         anim.SetInteger("vel", (int)isMoving);
         move();
         jump(out float isGrounded);
