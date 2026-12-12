@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,8 +7,6 @@ public class FEEL : MonoBehaviour
 {
     public Sound[] PublicSounds;
     public static Sound[] sounds;
-    public CinemachineHardLockToTarget cam;
-    public static CinemachineHardLockToTarget staticCam;
 
     [Header("transition")]
     public Material publicTransitionMat;
@@ -20,18 +17,17 @@ public class FEEL : MonoBehaviour
     public static float duration;
     private void Awake()
     {
-        transitionMat = publicTransitionMat;
-        timeIndex = Shader.PropertyToID("_time");
+        if (publicTransitionMat != null)
+        {
+            transitionMat = publicTransitionMat;
+            timeIndex = Shader.PropertyToID("_time");
+            duration = durationSeconds;
+            StartCoroutine(startTransition());
+        }
 
-        duration = durationSeconds;
 
-        StartCoroutine(startTransition());
 
         sounds = PublicSounds;
-        if (cam != null)
-        {
-            staticCam = cam;
-        }
         foreach (Sound s in sounds)
         {
             s.Source = gameObject.AddComponent<AudioSource>();
@@ -129,24 +125,24 @@ public class FEEL : MonoBehaviour
         rend.materials = orgM;
     }
 
-    public static IEnumerator CameraShake(float intensity, float duration, Vector3 multiplayer)
-    {
-        float timer = duration;
-        Vector3 org = staticCam.transform.position;
-        staticCam.enabled = false;
+    // public static IEnumerator CameraShake(float intensity, float duration, Vector3 multiplayer)
+    // {
+    //     float timer = duration;
+    //     Vector3 org = staticCam.transform.position;
+    //     staticCam.enabled = false;
 
-        while (timer > 0)
-        {
-            Vector3 Offset = new Vector3(UnityEngine.Random.Range(-intensity, intensity) * multiplayer.x, UnityEngine.Random.Range(-intensity, intensity) * multiplayer.y, UnityEngine.Random.Range(-intensity, intensity) * multiplayer.z);
+    //     while (timer > 0)
+    //     {
+    //         Vector3 Offset = new Vector3(UnityEngine.Random.Range(-intensity, intensity) * multiplayer.x, UnityEngine.Random.Range(-intensity, intensity) * multiplayer.y, UnityEngine.Random.Range(-intensity, intensity) * multiplayer.z);
 
-            staticCam.transform.position = org + Offset;
+    //         staticCam.transform.position = org + Offset;
 
-            timer -= Time.deltaTime;
-            yield return null;
-        }
-        staticCam.transform.position = org;
-        staticCam.enabled = true;
-    }
+    //         timer -= Time.deltaTime;
+    //         yield return null;
+    //     }
+    //     staticCam.transform.position = org;
+    //     staticCam.enabled = true;
+    // }
 
     public static IEnumerator TimeFreeze(float TimeLevel, float duration)
     {

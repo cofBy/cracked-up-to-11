@@ -7,9 +7,11 @@ public class gameLogic : MonoBehaviour
     [Header("winning")]
     public GameObject winningPanel;
     public breakable[] breakables;
+    bool wasWinning;
 
     [Header("losing")]
     public GameObject lostPanel;
+    bool wasLosing;
 
     void Awake()
     {
@@ -33,6 +35,18 @@ public class gameLogic : MonoBehaviour
             lost = player.movementSpeed == 0 && won == false && player.isMoving == 1.0f;
             lostPanel.SetActive(lost);
         }
+
+        if (lost && wasLosing == false)
+        {
+            FEEL.PlaySound("lose");
+        }
+        wasLosing = lost;
+
+        if (won && wasWinning == false)
+        {
+            FEEL.PlaySound("winning");
+        }
+        wasWinning = won;
 
         player.controller.enabled = !(won || lost);
         player.enabled = !(won || lost);

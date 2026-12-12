@@ -101,6 +101,9 @@ MonoBehaviour:
   speedometer: {fileID: 0}
   timeToDamage: 1
   anim: {fileID: 216295014014951676}
+  minStepTime: 0.9
+  maxStepTime: 0.05
+  madTime: 5
 --- !u!114 &2047757611905488576
 MonoBehaviour:
   m_ObjectHideFlags: 0

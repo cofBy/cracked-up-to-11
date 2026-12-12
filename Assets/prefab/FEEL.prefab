@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1905824908326668475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4209553014341678277}
+  - component: {fileID: 6895442677999067401}
+  m_Layer: 0
+  m_Name: FEEL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4209553014341678277
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905824908326668475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.3652, y: -0, z: -27.46682}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6895442677999067401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905824908326668475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f0175b4aa994744965a23329a15112, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FEEL
+  PublicSounds:
+  - clip: {fileID: 8300000, guid: 4325a077d40c448c9b2027167899855a, type: 3}
+    MinVolume: 0.7
+    MaxVolume: 1
+    MinPitch: 1.1
+    MaxPitch: 1.3
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 9ce1b734bbf124e45b32a95e0c75988f, type: 3}
+    MinVolume: 0.7
+    MaxVolume: 1
+    MinPitch: 1.1
+    MaxPitch: 1.3
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: dae9d21da73d84306ac3a8ed652f922b, type: 3}
+    MinVolume: 0.7
+    MaxVolume: 1
+    MinPitch: 1.1
+    MaxPitch: 1.3
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: e21cd0989db434e869306a077dcfffee, type: 3}
+    MinVolume: 0.8
+    MaxVolume: 1
+    MinPitch: 0.9
+    MaxPitch: 1.1
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 61927c37c583c4176ba7d28ea0853854, type: 3}
+    MinVolume: 1
+    MaxVolume: 1
+    MinPitch: 1
+    MaxPitch: 1
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 5aacb5607c0c24a91bd822b26bc5a4ed, type: 3}
+    MinVolume: 1
+    MaxVolume: 1
+    MinPitch: 1.3
+    MaxPitch: 1.4
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 7bd78262a78d347b89088214be441c13, type: 3}
+    MinVolume: 1
+    MaxVolume: 1
+    MinPitch: 1.3
+    MaxPitch: 1.4
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: ecf77d9c439a1447287720b2fce13fd3, type: 3}
+    MinVolume: 1
+    MaxVolume: 1
+    MinPitch: 1.3
+    MaxPitch: 1.4
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 053964decba2344b683ad94fcf64c61f, type: 3}
+    MinVolume: 0.8
+    MaxVolume: 1
+    MinPitch: 0.9
+    MaxPitch: 1.1
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: f8551d79607834c51a241bdb98bea4f7, type: 3}
+    MinVolume: 0.8
+    MaxVolume: 1
+    MinPitch: 0.8
+    MaxPitch: 1.2
+    Loop: 0
+    Source: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 64ce1927cad054f7abdd43e45c2aa5e6, type: 3}
+    MinVolume: 1
+    MaxVolume: 1
+    MinPitch: 1
+    MaxPitch: 1
+    Loop: 0
+    Source: {fileID: 0}
+  publicTransitionMat: {fileID: 0}
+  durationSeconds: 0

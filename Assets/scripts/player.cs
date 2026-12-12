@@ -36,6 +36,7 @@ public class player : MonoBehaviour
     float jumpTimer;
     public float jumpInputTime;
     float jumpInputTimer;
+    float absMaxSpeed;
 
     [Header("breaking")]
     public gameLogic gameLogic;
@@ -50,13 +51,20 @@ public class player : MonoBehaviour
 
     [Header("polish")]
     public Animator anim;
+    public float minStepTime;
+    public float maxStepTime;
+    float stepIntrevals;
+    float stepTimer;
+    public float madTime;
+    float madTimer;
 
     void Start()
     {
         float turnToLinear = turnToLinearWeight * turnTopSpeed;
         float airDragToLinear = airDragToLinearWeight;
         float breakToLinear = (gameLogic.breakables.Length - 1) * breakToLinearWheight;
-        speedometer.maxValue = topSpeed + turnToLinear + airDragToLinear + breakToLinear;
+        absMaxSpeed = topSpeed + turnToLinear + airDragToLinear + breakToLinear;
+        speedometer.maxValue = absMaxSpeed;
     }
     void Update()
     {
@@ -87,6 +95,27 @@ public class player : MonoBehaviour
         turnSpeed = Mathf.MoveTowards(turnSpeed, isRotating * (turnTopSpeed + airDragToTurn), Mathf.Lerp(turnDeacceleration, turnAcceleration, isMoving) * Time.deltaTime);
 
         transform.eulerAngles += Vector3.up * moveDir.x * turnSpeed * Time.deltaTime;
+
+        stepIntrevals =  Mathf.Lerp(minStepTime, maxStepTime, movementSpeed / absMaxSpeed);
+        if (isMoving == 1 && isGrounded == 1)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer < 0)
+            {
+                stepTimer = stepIntrevals;
+                FEEL.PlaySound("footstep");
+            }
+        }
+
+        if (isMoving == 1)
+        {
+            madTimer -= Time.deltaTime;
+            if (madTimer < 0)
+            {
+                madTimer += madTime + Random.Range(-1.0f, 1.0f);
+                FEEL.PlaySound("mad" + Random.Range(1, 4));
+            }
+        }
     }
     
     public void hit(float damageAmount)
@@ -111,6 +140,7 @@ public class player : MonoBehaviour
             jumpTimer = maxJumpTime;
             gravitySpeed = 0;
             jumpInputTimer = 0;
+            FEEL.PlaySound("footstep"); 
         }
         if (Input.GetButton("jump") && jumpTimer > 0)
         {
