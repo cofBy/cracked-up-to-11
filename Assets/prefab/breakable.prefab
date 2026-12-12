@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 3381893551450215617}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -40, y: 1.9, z: 5.97}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -143,15 +143,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   minBreakSpeed: 10
-  meshes:
-  - {fileID: -5588155168294790170, guid: e09ba52503c7d4e00b44eb1ac452fbb7, type: 3}
-  - {fileID: -6317805809608689028, guid: e09ba52503c7d4e00b44eb1ac452fbb7, type: 3}
-  - {fileID: -2493958653864415682, guid: e09ba52503c7d4e00b44eb1ac452fbb7, type: 3}
-  - {fileID: 5779197439840542771, guid: e09ba52503c7d4e00b44eb1ac452fbb7, type: 3}
-  - {fileID: -1238218227891777710, guid: e09ba52503c7d4e00b44eb1ac452fbb7, type: 3}
-  colSizees:
-  - {x: 1.5, y: 4, z: 0.15}
-  - {x: 3, y: 1.5, z: 2}
-  - {x: 3, y: 1.5, z: 2}
-  - {x: 1.6, y: 4.5, z: 0.5}
-  - {x: 1.2, y: 3, z: 1.2}
+  speedUI: {fileID: 3402133793838554104, guid: c90264ac4e539428e82f70487ff0f4e7, type: 3}
+  player: {fileID: 0}
+  angle: {x: 45, y: -45, z: 180}

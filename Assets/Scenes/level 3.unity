@@ -809,7 +809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMax.y
@@ -817,7 +817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMin.y
@@ -825,11 +825,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1200
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 80
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -861,11 +861,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 30
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -895,15 +895,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &648916460 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4350507868594448229, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7361644620000059327, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
   m_PrefabInstance: {fileID: 648916458}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 38a78a1471df947449c6fd2469450c80, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+  m_EditorClassIdentifier: Assembly-CSharp::speedometer
 --- !u!1 &678723411
 GameObject:
   m_ObjectHideFlags: 0

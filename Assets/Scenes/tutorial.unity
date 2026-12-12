@@ -3036,7 +3036,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 160, y: 50}
+  m_SizeDelta: {x: 320, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &488784426
 MonoBehaviour:
@@ -3114,7 +3114,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 31225599f84874af2b108a70f4993b56, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3894,8 +3894,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -100}
-  m_SizeDelta: {x: 160, y: 50}
+  m_AnchoredPosition: {x: 0, y: -120}
+  m_SizeDelta: {x: 320, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1447791776
 MonoBehaviour:
@@ -3973,7 +3973,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 31225599f84874af2b108a70f4993b56, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4458,7 +4458,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1652782385
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4478,7 +4478,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 718, y: 405}
+  m_SizeDelta: {x: 1436, y: 810}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1652782386
 MonoBehaviour:
@@ -4493,14 +4493,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.69411767}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.9019608}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 7042847911465117151, guid: 5f2f2c8bb3dcc465ea15f1af2b6a96dd, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4523,17 +4523,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
   m_PrefabInstance: {fileID: 4823921216889844839}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1692882061 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4350507868594448229, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
-  m_PrefabInstance: {fileID: 4823921216889844839}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1851153775
 GameObject:
   m_ObjectHideFlags: 0
@@ -5141,7 +5130,7 @@ PrefabInstance:
     - target: {fileID: 6665134221599759743, guid: 33c31be374b9b427895856513137f696, type: 3}
       propertyPath: speedometer
       value: 
-      objectReference: {fileID: 1692882061}
+      objectReference: {fileID: 4823921216889844840}
     - target: {fileID: 8353581337105520397, guid: 33c31be374b9b427895856513137f696, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.28
@@ -5220,7 +5209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMax.y
@@ -5228,7 +5217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchorMin.y
@@ -5236,11 +5225,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 40
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5272,11 +5261,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 30
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5299,6 +5288,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
+--- !u!114 &4823921216889844840 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7361644620000059327, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
+  m_PrefabInstance: {fileID: 4823921216889844839}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38a78a1471df947449c6fd2469450c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::speedometer
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

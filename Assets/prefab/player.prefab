@@ -95,14 +95,16 @@ MonoBehaviour:
   airDragToLinearWeight: 3
   airDragToTurnWeight: -100
   jumpInputTime: 0.2
+  absMaxSpeed: 0
   gameLogic: {fileID: 0}
   breakToLinearWheight: 3
   breaksInRow: 0
   speedometer: {fileID: 0}
   timeToDamage: 1
+  damageDamping: 3
   anim: {fileID: 216295014014951676}
   minStepTime: 0.9
-  maxStepTime: 0.05
+  maxStepTime: 0.25
   madTime: 5
 --- !u!114 &2047757611905488576
 MonoBehaviour:

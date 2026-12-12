@@ -36,16 +36,17 @@ public class player : MonoBehaviour
     float jumpTimer;
     public float jumpInputTime;
     float jumpInputTimer;
-    float absMaxSpeed;
+    public float absMaxSpeed;
 
     [Header("breaking")]
     public gameLogic gameLogic;
     public float breakToLinearWheight;
-    [HideInInspector]public int breaksInRow;
+    public int breaksInRow;
 
     [Header("damage")]
-    public Slider speedometer;
+    public speedometer speedometer;
     public float timeToDamage;
+    public float damageDamping;
     float damageTimer;
 
 
@@ -61,7 +62,7 @@ public class player : MonoBehaviour
     void Start()
     {
         float turnToLinear = turnToLinearWeight * turnTopSpeed;
-        float airDragToLinear = airDragToLinearWeight;
+        float airDragToLinear = airDragToLinearWeight * 1.0f;
         float breakToLinear = (gameLogic.breakables.Length - 1) * breakToLinearWheight;
         absMaxSpeed = topSpeed + turnToLinear + airDragToLinear + breakToLinear;
         speedometer.maxValue = absMaxSpeed;
@@ -74,6 +75,8 @@ public class player : MonoBehaviour
         damageTimer -= Time.deltaTime;
 
         if (isMoving == 1.0) anim.speed = movementSpeed / 5.0f;
+
+        damageToLinear = Mathf.Max(damageToLinear - damageDamping * Time.deltaTime, 0.0f);
 
         anim.SetInteger("vel", (int)isMoving);
         move();

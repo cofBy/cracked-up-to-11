@@ -20,6 +20,7 @@ public class gameLogic : MonoBehaviour
         {
             Transform child = transform.GetChild(i);
             breakables[i] = child.GetComponent<breakable>();
+            child.GetComponent<breakable>().player = player;
         }
     }
     void Update()
