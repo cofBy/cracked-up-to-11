@@ -298,7 +298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3734269886251514532, guid: f26cbe0bc46bd4b01a62aea04d1d6fe1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6916785586867137568, guid: f26cbe0bc46bd4b01a62aea04d1d6fe1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -5274,7 +5274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3500262093471891317, guid: fac98810197ea41f2af68658928f2ef0, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4792372343866005603, guid: fac98810197ea41f2af68658928f2ef0, type: 3}
       propertyPath: m_Pivot.x

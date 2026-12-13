@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2, y: 2}
+  m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &9215900950670948233
 Canvas:
@@ -137,11 +137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2326089697623422306, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -193,15 +193,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5811139472785536776, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5811139472785536776, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5811139472785536776, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.4
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6495036605650259612, guid: 20b7bc2e5327a4bfabed060f6f6bf6d6, type: 3}
       propertyPath: m_Name

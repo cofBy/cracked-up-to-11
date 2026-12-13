@@ -58,6 +58,7 @@ public class player : MonoBehaviour
     float stepTimer;
     public float madTime;
     float madTimer;
+    public ParticleSystem runningParticles;
 
     void Start()
     {
@@ -119,6 +120,8 @@ public class player : MonoBehaviour
                 FEEL.PlaySound("mad" + Random.Range(1, 4));
             }
         }
+        ParticleSystem.EmissionModule emission = runningParticles.emission;
+        emission.rateOverTime = isGrounded;
     }
     
     public void hit(float damageAmount)
